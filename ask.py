@@ -3,14 +3,16 @@
 import httpx
 from openai import OpenAI
 import argparse
-import animation
+import Loader
+#  import animation
 from rich.console import Console
 from rich.markdown import Markdown
 
 # Set OpenAI's API key and API base to use vLLM's API server.
-api_key = "YOUR-KEY-HERE"
-api_base = "https://localhost:8000/v1"
-model = "Qwen3.8-27B"
+
+api_key = "6lmkTkJY89v2gZdyegq3IpsnoaliSzei"
+api_base = "http://192.168.2.51:30001/v1"
+model = "qwen3.8-27b"
 system_prompt = "You are a helpful command line assistant. Responde with short and concise answers."
 print_raw_response = False
 
@@ -50,9 +52,7 @@ client = OpenAI(
     http_client = httpx.Client(verify=False)
 )
 
-
-wait = animation.Wait(animation='spinner',text='Asking...')
-wait.start()
+loader = Loader.Loader("Asking..", "Response:", 0.05).start()
 
 chat_response = client.chat.completions.create(
     model=model,
@@ -62,7 +62,8 @@ chat_response = client.chat.completions.create(
     ]
 )
 
-wait.stop()
+loader.stop()
+
 
 
 if print_raw_response:
